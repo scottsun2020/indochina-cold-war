@@ -130,19 +130,19 @@ def cover_bg(im):
     nw, nh = int(im.width * scale) + 1, int(im.height * scale) + 1
     r = im.resize((nw, nh), Image.LANCZOS)
     left, top = (nw - W) // 2, (nh - H) // 2
-    r = r.crop((left, top, left + W, top + H)).filter(ImageFilter.GaussianBlur(45))
-    return Image.blend(r, Image.new("RGB", (W, H), (15, 19, 21)), 0.5).convert("RGBA")
+    r = r.crop((left, top, left + W, top + H)).filter(ImageFilter.GaussianBlur(55))
+    return Image.blend(r, Image.new("RGB", (W, H), (12, 15, 17)), 0.66).convert("RGBA")
 
 
 def render_frame(img_name, text, path):
     if img_name:
         im = Image.open(ASSETS / img_name).convert("RGB")
         canvas = cover_bg(im)
-        cw, ch = W - 160, H - 320
+        cw, ch = W - 110, H - 265        # bigger image: 55px sides, tighter top/bottom reserve
         scale = min(cw / im.width, ch / im.height)      # contain sharp image on top
         nw, nh = max(1, int(im.width * scale)), max(1, int(im.height * scale))
         fg = im.resize((nw, nh), Image.LANCZOS)
-        canvas.paste(fg, ((W - nw) // 2, 60 + (ch - nh) // 2))
+        canvas.paste(fg, ((W - nw) // 2, 45 + (ch - nh) // 2))
     else:
         canvas = Image.new("RGBA", (W, H), BG + (255,))
     if text:
