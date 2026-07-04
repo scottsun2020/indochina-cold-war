@@ -1,0 +1,8 @@
+.env
+.voice_id
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+output/
+audio/
